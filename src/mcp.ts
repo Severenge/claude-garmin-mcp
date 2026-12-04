@@ -133,7 +133,7 @@ function buildServer(env: Env): McpServer {
   tool("get_activity", "Full details for one activity by ID (from search_activities).", { activityId: z.union([z.number().int(), z.string().regex(/^\d+$/)]) },
     (a) => [`/activity-service/activity/${a.activityId}`]);
 
-  tool("get_activity_workouts", "Sets and reps logged for a strength workout activity.", { activityId: z.union([z.number().int(), z.string().regex(/^\d+$/)]) },
+  tool("get_activity_workouts", "Retrieve the original prescribed workout associated with a completed activity, including running workout steps, warmup, intervals, repetitions, distance, duration, speed targets, heart rate targets, recovery, cooldown, and strength exercise sets and reps when available.", { activityId: z.union([z.number().int(), z.string().regex(/^\d+$/)]) },
     (a) => [`/activity-service/activity/${a.activityId}/workouts`]);
 
   tool("list_activity_types", "Activity type keys and their parents, for filtering search_activities.", {},
