@@ -133,7 +133,7 @@ function buildServer(env: Env): McpServer {
   tool("get_activity", "Full details for one activity by ID (from search_activities).", { activityId: z.union([z.number().int(), z.string().regex(/^\d+$/)]) },
     (a) => [`/activity-service/activity/${a.activityId}`]);
 
-  tool("get_activity_workouts", "Sets and reps logged for a strength workout activity.", { activityId: z.union([z.number().int(), z.string().regex(/^\d+$/)]) },
+  tool("get_activity_workouts", "Retrieve the original prescribed workout associated with a completed activity, including running workout steps, warmup, intervals, repetitions, distance, duration, speed targets, heart rate targets, recovery, cooldown, and strength exercise sets and reps when available.", { activityId: z.union([z.number().int(), z.string().regex(/^\d+$/)]) },
     (a) => [`/activity-service/activity/${a.activityId}/workouts`]);
 
   tool("list_activity_types", "Activity type keys and their parents, for filtering search_activities.", {},
@@ -142,32 +142,6 @@ function buildServer(env: Env): McpServer {
   tool("get_heart_rate_zones", "Your heart rate zones as configured in Garmin Connect.", {},
     () => ["/biometric-service/heartRateZones/v2"]);
 
-  tool(
-    "get_scheduled_workouts",
-    "List prescribed workouts scheduled in Garmin Connect for a date range, including workout and schedule identifiers.",
-    range,
-    (a) => [
-      "/workout-service/schedule/workoutScheduleByPeriod",
-      {
-        startDate: a.startDate,
-        endDate: a.endDate
-      }
-    ]
-  );
-
-  tool(
-    "get_workout_details",
-    "Retrieve the full prescribed workout by workout ID, including segments, steps, repetitions, distances, duration, pace targets, heart rate targets and recovery instructions.",
-    {
-      workoutId: z.union([
-        z.number().int().positive(),
-        z.string().regex(/^\d+$/)
-      ]).describe("Workout ID returned by get_scheduled_workouts")
-    },
-    (a) => [
-      `/workout-service/workout/${a.workoutId}`
-    ]
-  );
   tool("get_profile_settings", "Profile settings: units, time zone, height, weight, etc.", {},
     () => ["/userprofile-service/userprofile/settings"]);
 
